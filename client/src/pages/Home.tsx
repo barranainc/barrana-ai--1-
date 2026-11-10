@@ -2086,6 +2086,10 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+
+          <p style={{ color: GREY, fontSize: "0.9375rem", lineHeight: 1.6, maxWidth: "64ch", margin: "1.5rem 0 0" }}>
+            Figures on these cards are illustrative estimates for a business of typical size, not verified client results. Your figures will differ.
+          </p>
         </div>
       </section>
 
