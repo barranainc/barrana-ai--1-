@@ -5,15 +5,15 @@ import IndustryPlannerCTA from "@/components/planner-cta/IndustryPlannerCTA";
 const data: IndustryPageData = {
   title: "AI Automation for Immigration Consultants | Barrana.ai",
   description:
-    "Immigration consultants spend 18+ hours per week on intake and document chasing. Automate client intake, document collection, and status updates. Recover $70,000+ per year.",
+    "Automate client intake, document collection and status updates for your immigration practice. See a real, anonymized Barrana client project. From $1,500 CAD.",
   route: "immigration-consultants",
   breadcrumb: "Immigration Consultants",
-  h1: "Your Consultants Spend 18 Hours a Week on Admin Instead of Advising Clients. Automation Recovers That Time.",
+  h1: "Your Consultants Spend Hours Every Week on Admin Instead of Advising Clients. Automation Gives That Time Back.",
   subheadline:
     "AI intake categorizes visa types automatically. Document collection runs itself. Client status updates send at every file stage. Your consultants focus on the work IRCC actually requires their expertise for.",
   body: [
-    "A regulated Canadian immigration consultant has one core product: expert advice and application management. But 40% of their week is consumed by tasks that require no expertise: collecting client information, chasing documents, answering status questions, and updating spreadsheets.",
-    "For a 2-consultant firm handling 50 inquiries per month, that is over 900 hours per year of recoverable capacity. Each hour recovered is an hour available for billable consulting work.",
+    "A regulated Canadian immigration consultant has one core product: expert advice and application management. But a large share of their week goes to tasks that require no expertise: collecting client information, chasing documents, answering status questions, and updating spreadsheets.",
+    "In an illustrative 2-consultant firm handling 50 inquiries per month, that adds up to more than 900 hours per year of recoverable capacity. Each hour recovered is an hour available for billable consulting work.",
   ],
   ctaMicro: "See how much billable time your firm is losing to admin. Free 15-minute introductory session.",
   costHeading: "What Admin Overhead Costs Your Immigration Practice",
@@ -37,7 +37,7 @@ const data: IndustryPageData = {
   problems: [
     {
       title: "Intake Takes Too Long",
-      desc: "30-45 minutes per inquiry. Collecting basics, assessing eligibility, categorizing the visa type, routing to the right consultant. Done manually, it bottlenecks everything.",
+      desc: "Collecting basics, assessing eligibility, categorizing the visa type and routing to the right consultant take time on every inquiry. Done manually, it bottlenecks everything.",
     },
     {
       title: "Document Collection Is a Chase",
@@ -122,7 +122,7 @@ const data: IndustryPageData = {
       desc: "Full intake transcript, document submission trail, and all client communications stored per file. Complete audit trail for RCIC compliance requirements.",
     },
     {
-      title: "PIPEDA Compliance",
+      title: "PIPEDA-Aware Design",
       desc: "All client data stays in firm-controlled systems (your CRM, your drive). No data stored on third-party servers outside your control. Every data flow documented.",
     },
   ],
@@ -136,7 +136,7 @@ const data: IndustryPageData = {
     { label: "Payback Period", after: "Agreed and measured after launch" },
   ],
   roiNote:
-    "These are typical outcomes; your own figures will differ.",
+    "These are illustrative figures, not verified client results; your own figures will differ.",
   bestFit: [
     "Immigration practices handling 30+ inquiries/month",
     "Multi-consultant firms where routing matters",
@@ -149,7 +149,7 @@ const data: IndustryPageData = {
   ],
   aeoQuestion: "How does AI automation help immigration consultants?",
   aeoAnswer:
-    "AI automation helps immigration consultants by handling client intake (AI categorization by visa type into 8+ streams), document collection (dynamic checklists per visa category with automated 48-hour reminders), client status updates (automatic notifications at each file stage to reduce status calls by 60-70%), and practice reporting (weekly automated summaries of file status and consultant workload). Typical outcomes include intake time reduced from 45 minutes to under 5, admin hours cut from 18 to 4 per week, and capacity to handle 20-30% more client files with the same team.",
+    "AI automation helps immigration consultants by handling client intake (AI categorization by visa type into 8+ streams), document collection (dynamic checklists per visa category with automated 48-hour reminders), client status updates (automatic notifications at each file stage, so clients rarely need to call for an update), and practice reporting (weekly automated summaries of file status and consultant workload). In our illustrative examples (not verified client results), intake time falls from 45 minutes to under 5, admin hours from 18 to 4 per week, and the same team handles 20-30% more client files. For recorded results, see our real, anonymized immigration practice case study.",
   faqItems: [
     {
       question: "Can the intake handle multiple languages?",
@@ -190,7 +190,7 @@ const data: IndustryPageData = {
   ctaHeadline:
     "Your Consultants Were Hired for Their Expertise, Not to Chase Documents. Automate the Admin.",
   ctaBody:
-    "Walk away with a clear plan for recovering 11+ billable hours per week. Free. No pitch. No obligation.",
+    "Walk away with a clear plan for recovering billable hours. Free. No pitch. No obligation.",
   primaryCTA: "Get Your Free Introductory Session",
   primaryMicro: "Walk away with a clear plan. No pitch. No obligation.",
   internalLinks: [
@@ -217,9 +217,14 @@ const data: IndustryPageData = {
     {
       label: "Case Studies",
       href: "/case-studies",
-      desc: "Illustrative examples of typical outcomes",
+      desc: "A real client project and illustrative examples",
     },
   ],
+  realProject: {
+    label: "How a Canadian immigration consultancy automated intake and case management",
+    href: "/case-studies/immigration-practice-automation",
+    desc: "A real, anonymized Barrana project for an RCIC-led practice: intake, agreements, payments, case setup and document collection. 100+ agreements generated in a single month (as of November 2026). Unlike the illustrative figures elsewhere on this page, these are recorded results; the client's name is withheld.",
+  },
 };
 
 export default function ImmigrationConsultants() {

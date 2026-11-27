@@ -1923,6 +1923,49 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════════════
           SECTION 12: CASE STUDIES (bg: white)
           ═══════════════════════════════════════════════════════════════════ */}
+      {/* Client projects: delivered client work, kept separate from the illustrative examples below */}
+      <section className="section home-client-projects" style={{ background: OFFWHITE, padding: "4rem 0" }}>
+        <div className="container">
+          <div className="eyebrow" style={{ letterSpacing: "0.1em" }}>Client Projects</div>
+          <h2 style={{ color: DARK, marginBottom: "1.5rem", fontSize: "clamp(1.5rem, 3vw, 1.875rem)", letterSpacing: "-0.02em" }}>
+            Delivered for Real Clients.
+          </h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            {[
+              {
+                href: "/case-studies/ccic-singapore-marine-survey",
+                label: "Client project · Marine survey · Singapore",
+                title: "CCIC Singapore: One Platform for the Survey Lifecycle",
+                body: "How Barrana.ai connected vessel assignment, field measurements, calculations, report approval and billing through one job record.",
+                link: "Read the CCIC Singapore Case Study",
+              },
+              {
+                href: "/case-studies/immigration-practice-automation",
+                label: "Real client project · Canadian immigration consultancy",
+                title: "How a regulated immigration practice automated intake and case setup",
+                body: "100+ agreements generated in a single month (as of November 2026). Client identity withheld for confidentiality.",
+                link: "Read the case study",
+              },
+            ].map((card) => (
+              <Link
+                key={card.href}
+                href={card.href}
+                className="block rounded-2xl border-2 border-[#15803d]/40 bg-white p-6 no-underline transition-shadow hover:shadow-lg"
+              >
+                <span className="inline-block rounded-lg bg-[#E8F5EE] px-3 py-1 text-[11px] font-bold uppercase leading-5 tracking-[0.06em] text-[#166534]">
+                  {card.label}
+                </span>
+                <h3 className="mt-3 text-lg font-bold leading-snug text-gray-900">{card.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-700">{card.body}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#166534]">
+                  {card.link} <ArrowRight size={16} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section home-cases" style={{ background: "white", padding: "6rem 0" }}>
         <div className="container">
           <Reveal>
@@ -2086,6 +2129,10 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+
+          <p style={{ color: GREY, fontSize: "0.9375rem", lineHeight: 1.6, maxWidth: "64ch", margin: "1.5rem 0 0" }}>
+            Figures on these cards are illustrative estimates for a business of typical size, not verified client results. Your figures will differ.
+          </p>
         </div>
       </section>
 

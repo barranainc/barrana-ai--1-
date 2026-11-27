@@ -315,12 +315,12 @@ export default function FullStackServices() {
       >
         <div className="container">
           <nav style={{ marginBottom: "1.25rem" }}>
-            <span style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.45)" }}>
-              <Link href="/" style={{ color: "rgba(255,255,255,0.45)", textDecoration: "none" }}>
+            <span style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.75)" }}>
+              <Link href="/" style={{ color: "rgba(255,255,255,0.75)", textDecoration: "none" }}>
                 Home
               </Link>
               {" › "}
-              <Link href="/services" style={{ color: "rgba(255,255,255,0.45)", textDecoration: "none" }}>
+              <Link href="/services" style={{ color: "rgba(255,255,255,0.75)", textDecoration: "none" }}>
                 Services
               </Link>
               {" › "}
@@ -519,6 +519,13 @@ export default function FullStackServices() {
                 <li>Internal operations tools</li>
                 <li>API integrations and data pipelines</li>
               </ul>
+              <p style={{ color: GREY, lineHeight: 1.75, marginTop: "1.25rem", marginBottom: 0 }}>
+                Client project:{" "}
+                <Link href="/case-studies/ccic-singapore-marine-survey" style={{ color: NAVY, fontWeight: 600, textDecoration: "underline" }}>
+                  how Barrana.ai built CCIC Singapore a marine survey platform
+                </Link>{" "}
+                that runs each survey from vessel assignment to an approved report and invoice.
+              </p>
             </div>
           </Reveal>
         </div>

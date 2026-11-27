@@ -37,6 +37,10 @@ const smtpDeliveryConfig = process.env.SMTP_PASSWORD
 
 const CONVERSION_ID_PATTERN = /^[A-Za-z0-9-]{16,64}$/;
 const CANONICAL_HOSTS = new Set(["barrana.ai", "www.barrana.ai"]);
+/** Case-study PDFs whose content repeats an HTML page: sent with a Link rel="canonical" header to that page. */
+const PDF_CANONICALS: Record<string, string> = {
+  "ccic-singapore-marine-survey-case-study.pdf": "https://barrana.ai/case-studies/ccic-singapore-marine-survey",
+};
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const leadRateLimits = new Map<string, { count: number; resetAt: number }>();
@@ -179,6 +183,9 @@ async function startServer() {
       index: false,
       redirect: false,
       setHeaders(res, filePath) {
+        // A downloadable PDF that repeats an HTML case study points search engines at the HTML page.
+        const pdfCanonical = PDF_CANONICALS[path.basename(filePath)];
+        if (pdfCanonical) res.setHeader("Link", `<${pdfCanonical}>; rel="canonical"`);
         if (filePath.includes(`${path.sep}assets${path.sep}`)) {
           res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
         }
