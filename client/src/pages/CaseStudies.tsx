@@ -1,6 +1,7 @@
 /**
  * CaseStudies.tsx - Barrana.ai Case Studies Index
- * A "Real client projects" section (real, anonymized work with dated figures; owner brief 6 Nov 2026) above
+ * A "Client projects" section (delivered client work: CCIC Singapore, brief 27 Nov 2026; an anonymized immigration
+ * practice with dated figures, brief 6 Nov 2026) above
  * the 12-card filterable grid of illustrative examples. Each illustrative card: industry badge + title + key
  * metric + location, labelled "Illustrative". Keep the two kinds visibly separate.
  */
@@ -176,18 +177,29 @@ interface RealProjectCard {
   href: string;
   label: string;
   title: string;
-  metric: string;
-  note: string;
+  summary?: string;
+  metric?: string;
+  note?: string;
+  linkLabel: string;
 }
 
-/** Real, anonymized client projects. Figures must match the project page and carry their date. */
+/** Delivered client projects. Figures must match the project page and say what they describe and when. */
 const REAL_PROJECTS: RealProjectCard[] = [
+  {
+    href: "/case-studies/ccic-singapore-marine-survey",
+    label: "Client project · Marine survey · Singapore",
+    title: "CCIC Singapore: One Platform for the Survey Lifecycle",
+    summary:
+      "How Barrana.ai connected vessel assignment, field measurements, calculations, report approval and billing through one job record.",
+    linkLabel: "Read the CCIC Singapore Case Study",
+  },
   {
     href: "/case-studies/immigration-practice-automation",
     label: "Real client project | Canadian immigration consultancy",
     title: "How a regulated immigration practice automated intake, agreements, case setup and document collection.",
     metric: "100+ agreements generated in a single month (as of November 2026).",
     note: "Client identity withheld for confidentiality.",
+    linkLabel: "Read the case study",
   },
 ];
 
@@ -334,8 +346,8 @@ export default function CaseStudies() {
   return (
     <div className="min-h-screen bg-white">
       <SEOHead
-        title="Case Studies: Client Work and Illustrative Examples | Barrana.ai"
-        description="A real, anonymized Barrana client project alongside illustrative automation examples for service businesses. Real project figures are dated; illustrative examples are composites."
+        title="Case Studies: Client Projects and Illustrative Examples | Barrana.ai"
+        description="Delivered Barrana.ai client projects, including CCIC Singapore, alongside clearly labelled illustrative examples of how automation can support business operations."
       />
       {/* Hero */}
       <section style={{ background: "#F7F9FC", paddingTop: "6rem", paddingBottom: "3.5rem" }}>
@@ -353,15 +365,15 @@ export default function CaseStudies() {
             </div>
             <div style={{ maxWidth: "640px" }}>
               <h1 style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 800, color: "#111827", marginBottom: "1rem", lineHeight: 1.15 }}>
-                Client work and illustrative examples
+                Client Projects and Illustrative Examples
               </h1>
               <p style={{ fontSize: "1.0625rem", color: "#4B5563", lineHeight: 1.7, marginBottom: "1.5rem" }}>
-                Explore a real, anonymized Barrana client project alongside illustrative examples of what automation may look like for service businesses. Real project figures are dated and described on their own pages. Illustrative examples are composites, not verified client outcomes; results vary by workflow and implementation.
+                Explore delivered client projects and clearly labelled examples of how automation can support business operations. Client project figures are dated or described on their own pages. Illustrative examples are composites, not verified client outcomes; results vary by workflow and implementation.
               </p>
               {/* Stats row */}
               <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
                 {[
-                  { v: String(REAL_PROJECTS.length), l: "Real Client Project" + (REAL_PROJECTS.length === 1 ? "" : "s") },
+                  { v: String(REAL_PROJECTS.length), l: "Client Project" + (REAL_PROJECTS.length === 1 ? "" : "s") },
                   { v: String(CARDS.length), l: "Illustrative Examples" },
                   { v: "15 min", l: "Free Introductory Session" },
                 ].map((s) => (
@@ -376,14 +388,14 @@ export default function CaseStudies() {
         </div>
       </section>
 
-      {/* Real client projects */}
+      {/* Client projects */}
       <section style={{ background: "white", padding: "3.5rem 0" }}>
         <div className="container">
           <h2 style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 800, color: "#111827", marginBottom: "0.5rem" }}>
-            Real client projects
+            Client projects
           </h2>
           <p style={{ fontSize: "0.9375rem", color: "#4B5563", lineHeight: 1.6, marginBottom: "1.5rem", maxWidth: "640px" }}>
-            Real Barrana work, published with the client's approval. Names are withheld and figures are dated on each page.
+            Delivered Barrana.ai work, published with each client's approval. Each page states what its figures describe.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "1.5rem" }}>
             {REAL_PROJECTS.map((project) => (
@@ -397,10 +409,11 @@ export default function CaseStudies() {
                   {project.label}
                 </span>
                 <h3 className="mt-4 text-lg font-bold leading-snug text-gray-900">{project.title}</h3>
-                <p className="mt-3 text-sm font-semibold text-[#283891]">{project.metric}</p>
-                <p className="mt-1 text-sm text-slate-600">{project.note}</p>
+                {project.summary && <p className="mt-3 text-sm leading-6 text-slate-700">{project.summary}</p>}
+                {project.metric && <p className="mt-3 text-sm font-semibold text-[#283891]">{project.metric}</p>}
+                {project.note && <p className="mt-1 text-sm text-slate-600">{project.note}</p>}
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#15803d]">
-                  Read the case study
+                  {project.linkLabel}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>

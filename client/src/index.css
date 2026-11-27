@@ -2844,11 +2844,12 @@
 
 /* Audit fix: the even-section striping above must not recolour sections that set their own dark background inline
    (it hid white headings on two call-to-action blocks). */
-html body .site-main section[style*="background-color: rgb(40, 56, 145)"][style],
-html body .site-main section[style*="background-color: #283891"][style] {
+/* :nth-of-type(n) lifts these above the odd-section rule, which is one class more specific. */
+html body .site-main section[style*="background-color: rgb(40, 56, 145)"][style]:nth-of-type(n),
+html body .site-main section[style*="background-color: #283891"][style]:nth-of-type(n) {
   background-color: #283891 !important;
 }
-html body .site-main section[style*="background: rgb(26, 26, 46)"][style],
-html body .site-main section[style*="background: #1A1A2E"][style] {
+html body .site-main section[style*="background: rgb(26, 26, 46)"][style]:nth-of-type(n),
+html body .site-main section[style*="background: #1A1A2E"][style]:nth-of-type(n) {
   background-color: #1a1a2e !important;
 }

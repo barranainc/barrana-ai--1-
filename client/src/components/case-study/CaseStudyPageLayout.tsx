@@ -391,6 +391,7 @@ export default function CaseStudyPageLayout({ data }: Props) {
         body={data.ctaBody}
         primaryCTA="Get Your Free 15-Minute Introductory Session"
         secondaryCTA="View All Case Studies"
+        secondaryHref="/case-studies"
         primaryMicro="Walk away with a clear plan. No pitch. No obligation."
       />
 

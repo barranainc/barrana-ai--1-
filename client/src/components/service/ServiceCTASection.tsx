@@ -11,6 +11,7 @@ export interface ServiceCTASectionProps {
   body: string;
   primaryCTA?: string;
   secondaryCTA?: string;
+  secondaryHref?: string;
   primaryMicro?: string;
   secondaryMicro?: string;
 }
@@ -20,6 +21,7 @@ export default function ServiceCTASection({
   body,
   primaryCTA = "Get Your Free 15-Minute Introductory Session",
   secondaryCTA = "Download: 5 Workflows Every Service Business Should Automate First",
+  secondaryHref = "/contact",
   primaryMicro = "Walk away with a clear plan to automate your business in 30 days.",
   secondaryMicro,
 }: ServiceCTASectionProps) {
@@ -89,7 +91,7 @@ export default function ServiceCTASection({
 
           {/* Secondary CTA */}
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
-            <Link href="/contact" className="btn-ghost-white">
+            <Link href={secondaryHref} className="btn-ghost-white">
               {secondaryCTA}
             </Link>
             {secondaryMicro && (

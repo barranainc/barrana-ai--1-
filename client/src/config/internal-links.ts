@@ -67,6 +67,7 @@ const W = {
 };
 
 const CS = {
+  ccic: { href: "/case-studies/ccic-singapore-marine-survey", label: "CCIC Singapore Marine Survey Platform", real: true },
   immigrationReal: { href: "/case-studies/immigration-practice-automation", label: "Immigration Practice Automation", real: true },
   immigration:  { href: "/case-studies/immigration-firm-north-york",        label: "Immigration Firm - North York" },
   accounting:   { href: "/case-studies/accounting-firm-vaughan",             label: "Accounting Firm - Vaughan" },
@@ -250,7 +251,7 @@ export const internalLinks: Record<string, PageLinks> = {
     services: [S.workflow, S.crm, S.leadResponse, S.aiAgents],
     industries: [I.service, I.marketing, I.contractors],
     workflows: [W.leadIntake, W.clientOnboard],
-    caseStudies: [CS.marketing, CS.contractor],
+    caseStudies: [CS.ccic, CS.marketing, CS.contractor],
     decisions: [D.whatFirst, D.readiness],
     local: [L.vaughan],
     cta: "planner",
@@ -518,7 +519,7 @@ export const internalLinks: Record<string, PageLinks> = {
     services: [S.aiAgents, S.customAI, S.workflow, S.clientIntake],
     industries: [I.law, I.immigration, I.insurance],
     workflows: [W.clientOnboard, W.docCollection],
-    caseStudies: [CS.law, CS.immigration, CS.insurance],
+    caseStudies: [CS.ccic, CS.law, CS.immigration, CS.insurance],
     decisions: [D.whenNot, D.buildVsBuy, D.delegation],
     local: [L.vaughan],
     cta: "strategy-call",

@@ -13,6 +13,8 @@ interface SEOHeadProps {
   description?: string;
   type?: "website" | "article";
   image?: string;
+  /** Alt text for the sharing image; defaults to the site name for the default logo image. */
+  imageAlt?: string;
   robots?: string;
 }
 
@@ -20,10 +22,11 @@ const BASE_URL = "https://barrana.ai";
 const DEFAULT_IMAGE = BASE_URL + "/barrana-logo-social.png";
 const SITE_NAME = "Barrana.ai";
 
-export default function SEOHead({ title, description, type = "website", image, robots = "index, follow" }: SEOHeadProps) {
+export default function SEOHead({ title, description, type = "website", image, imageAlt, robots = "index, follow" }: SEOHeadProps) {
   const [location] = useLocation();
   const canonicalUrl = BASE_URL + location;
   const ogImage = image || DEFAULT_IMAGE;
+  const ogImageAlt = image ? imageAlt || title || SITE_NAME : SITE_NAME;
 
   useEffect(() => {
     function setMeta(property: string, content: string) {
@@ -67,6 +70,7 @@ export default function SEOHead({ title, description, type = "website", image, r
     setMeta("og:url", canonicalUrl);
     setMeta("og:type", type);
     setMeta("og:image", ogImage);
+    setMeta("og:image:alt", ogImageAlt);
     setMeta("og:site_name", SITE_NAME);
 
     // Twitter Card
@@ -74,7 +78,8 @@ export default function SEOHead({ title, description, type = "website", image, r
     if (title) setMeta("twitter:title", title);
     if (description) setMeta("twitter:description", description);
     setMeta("twitter:image", ogImage);
-  }, [title, description, type, canonicalUrl, ogImage, robots]);
+    setMeta("twitter:image:alt", ogImageAlt);
+  }, [title, description, type, canonicalUrl, ogImage, ogImageAlt, robots]);
 
   return null;
 }

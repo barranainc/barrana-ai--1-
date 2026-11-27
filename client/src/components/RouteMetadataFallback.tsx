@@ -111,11 +111,13 @@ export default function RouteMetadataFallback() {
     setMeta("og:url", canonicalUrl);
     setMeta("og:type", type);
     setMeta("og:image", DEFAULT_IMAGE);
+    setMeta("og:image:alt", SITE_NAME);
     setMeta("og:site_name", SITE_NAME);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", title);
     if (summary) setMeta("twitter:description", summary);
     setMeta("twitter:image", DEFAULT_IMAGE);
+    setMeta("twitter:image:alt", SITE_NAME);
 
     // Pages with their own SEOHead run after this effect; re-check once they have settled so an
     // approved description always wins over a placeholder, and guides get Article markup.

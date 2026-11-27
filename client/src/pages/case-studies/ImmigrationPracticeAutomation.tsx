@@ -20,7 +20,7 @@ const DESCRIPTION =
   "See how Barrana automated intake, agreements, payments and document collection for a Canadian immigration consultancy. Real results; client name withheld.";
 const H1 = "How a Canadian immigration consultancy automated intake and case management";
 // First publication. Add dateModified when the page is next updated.
-const PUBLISHED = "2026-11-06";
+const PUBLISHED = "2026-11-27";
 
 const atAGlance = [
   { label: "Client", value: "Licensed Canadian immigration consultancy led by a Regulated Canadian Immigration Consultant (RCIC)" },
